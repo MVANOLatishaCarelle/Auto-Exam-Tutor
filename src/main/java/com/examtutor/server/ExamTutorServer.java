@@ -30,6 +30,10 @@ public class ExamTutorServer {
             System.out.println("Service bound as: " + SERVICE_NAME);
             System.out.println("Waiting for client connections...");
             
+            while (true) {
+                Thread.sleep(1000);
+            }
+            
         } catch (Exception e) {
             System.err.println("Server error: " + e.getMessage());
             e.printStackTrace();

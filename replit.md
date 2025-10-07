@@ -14,6 +14,22 @@ Java RMI-based educational system with automatic exam correction using OpenNLP a
 - Client provides GUI for students to submit exams and ask questions
 - Supports multiple question types: multiple choice, short answer, essay
 
+## How to Run
+1. Server runs automatically in background via workflow
+2. To run client: `./run-client.sh`
+3. See USAGE.txt for detailed instructions
+
+## Components
+- **Common**: RMI interfaces and data models (Exam, Question, ExamResult, QuestionResult)
+- **Server**: RMI server implementation with registry on port 1099
+- **NLP**: ExamGrader with tokenization-based grading logic
+- **AI**: GeminiService for AI-powered tutoring
+- **Client**: Swing GUI for exam submission and tutor interaction
+
 ## Recent Changes
-- Initial project setup with Maven dependencies
-- Java 19 with GraalVM installed
+- Complete implementation of RMI-based exam tutor system
+- Server successfully running with continuous operation
+- Client GUI with exam submission and virtual tutor features
+- NLP-based grading for multiple question types
+- AI integration with Google Gemini API
+- System tested and verified working end-to-end

@@ -1,0 +1,62 @@
+Exam Tutor System - Usage Instructions
+========================================
+
+This is a Java RMI-based educational system with automatic exam correction using OpenNLP 
+and an AI virtual tutor powered by Google Gemini API.
+
+RUNNING THE SYSTEM:
+-------------------
+
+1. Start the Server (already running):
+   ./run-server.sh
+   
+   The server will:
+   - Create an RMI registry on port 1099
+   - Load the Gemini API key from environment
+   - Start accepting client connections
+
+2. Run the Client:
+   ./run-client.sh
+   
+   The client will:
+   - Connect to the RMI server
+   - Display a GUI with two main features:
+     * Exam submission interface
+     * Virtual tutor question interface
+
+FEATURES:
+---------
+
+1. AUTOMATIC EXAM CORRECTION:
+   - Supports multiple question types:
+     * Multiple Choice: Exact match grading
+     * Short Answer: NLP-based similarity scoring using OpenNLP tokenization
+     * Essay: Content coverage and length analysis
+   
+   - Click "Take Sample Exam" to try a pre-configured exam
+   - Results show scores and feedback for each question
+
+2. VIRTUAL TUTOR:
+   - Ask any educational question
+   - Powered by Google Gemini AI
+   - Get detailed, educational responses in real-time
+   
+   Example questions:
+   - "What is photosynthesis?"
+   - "Explain Newton's laws"
+   - "How does cellular respiration work?"
+
+TECHNICAL DETAILS:
+------------------
+
+- Java RMI for client-server communication
+- Apache OpenNLP for natural language processing
+- Google Gemini API for AI-powered tutoring
+- Swing GUI for user interface
+- Maven for dependency management
+
+The system demonstrates:
+- Remote Method Invocation (RMI)
+- NLP-based text analysis
+- AI integration
+- Multi-threaded server architecture
