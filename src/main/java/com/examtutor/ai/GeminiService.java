@@ -44,12 +44,20 @@ public class GeminiService {
                 .build();
             
             try (Response response = client.newCall(request).execute()) {
+                String responseBody = response.body().string();
+                
                 if (!response.isSuccessful()) {
-                    return "Sorry, I couldn't process your question. Please try again.";
+                    System.err.println("Gemini API Error: " + response.code());
+                    System.err.println("Response: " + responseBody);
+                    return "Sorry, I couldn't process your question. API Error: " + response.code();
                 }
                 
-                String responseBody = response.body().string();
                 JsonObject jsonResponse = gson.fromJson(responseBody, JsonObject.class);
+                
+                if (!jsonResponse.has("candidates") || jsonResponse.getAsJsonArray("candidates").size() == 0) {
+                    System.err.println("No candidates in response: " + responseBody);
+                    return "Sorry, I couldn't process your question. No response from AI.";
+                }
                 
                 return jsonResponse
                     .getAsJsonArray("candidates")
