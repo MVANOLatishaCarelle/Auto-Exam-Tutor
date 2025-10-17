@@ -1,9 +1,11 @@
 package com.examtutor.server;
 
-import com.examtutor.common.ExamTutorService;
-
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
+
+import com.examtutor.common.ExamTutorService;
+
+import io.github.cdimascio.dotenv.Dotenv;
 
 public class ExamTutorServer {
     private static final int PORT = 1099;
@@ -11,14 +13,15 @@ public class ExamTutorServer {
     
     public static void main(String[] args) {
         try {
-            String geminiApiKey = System.getenv("GEMINI_API_KEY");
+            Dotenv dotenv = Dotenv.load();
+            String geminiApiKey = dotenv.get("GEMINI_API_KEY");
             if (geminiApiKey == null || geminiApiKey.trim().isEmpty()) {
                 System.err.println("ERROR: GEMINI_API_KEY environment variable not set!");
                 System.exit(1);
             }
             
             System.out.println("Starting Exam Tutor Server...");
-            
+            System.out.println("Gemini API Key (loaded): " + geminiApiKey);
             Registry registry = LocateRegistry.createRegistry(PORT);
             System.out.println("RMI Registry created on port " + PORT);
             

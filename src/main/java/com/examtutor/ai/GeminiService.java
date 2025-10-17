@@ -8,14 +8,18 @@ import okhttp3.*;
 import java.io.IOException;
 
 public class GeminiService {
-    private static final String API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent";
+    private static final String API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
     private final String apiKey;
     private final OkHttpClient client;
     private final Gson gson;
     
     public GeminiService(String apiKey) {
         this.apiKey = apiKey;
-        this.client = new OkHttpClient();
+        this.client = new OkHttpClient.Builder()
+            .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+            .writeTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+            .readTimeout(60, java.util.concurrent.TimeUnit.SECONDS)
+            .build();
         this.gson = new Gson();
     }
     
@@ -37,7 +41,7 @@ public class GeminiService {
                 requestBody.toString(),
                 MediaType.parse("application/json")
             );
-            
+            System.out.println("Sending request to Gemini API: " + requestBody.toString());
             Request request = new Request.Builder()
                 .url(API_URL + "?key=" + apiKey)
                 .post(body)
